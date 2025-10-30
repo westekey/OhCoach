@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TactiCoach - Tableau Tactique Football</title>
+    <link href="tactique.css" rel="stylesheet" type="text/css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Menu principal fixe -->
+    <nav class="main-nav">
+        <div class="logo">
+            <img src="image/logo.png" alt="OhCoach Logo" class="logo-image">
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="tactique.html">Tableau Tactique</a>
+            <a href="#features">Fonctionnalités</a>
+            <a href="#pricing">Tarification</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="cta-buttons">
+            <button class="btn secondary">Rejoindre un club</button>
+            <button class="btn primary">Créer un club</button>
+        </div>
+    </nav>
+
+    <!-- Conteneur principal avec padding pour le menu -->
+    <div class="app-container">
+        <!-- Header avec outils -->
+        <header class="toolbar">
+            <div class="logo">
+                <i class="fas fa-futbol"></i>
+                <h1>TactiCoach</h1>
+            </div>
+
+            <div class="tool-section">
+                <div class="tool-group">
+                    <button id="zoomIn" class="tool-btn" title="Zoom +">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                    <button id="zoomOut" class="tool-btn" title="Zoom -">
+                        <i class="fas fa-search-minus"></i>
+                    </button>
+                    <button id="resetZoom" class="tool-btn" title="Reset vue">
+                        <i class="fas fa-expand-arrows-alt"></i>
+                    </button>
+                </div>
+
+                <div class="tool-group">
+                    <button id="drawLine" class="tool-btn" title="Dessiner ligne">
+                        <i class="fas fa-pencil-alt"></i>
+                    </button>
+                    <button id="drawArrow" class="tool-btn" title="Dessiner flèche">
+                        <i class="fas fa-long-arrow-alt-right"></i>
+                    </button>
+                    <button id="drawZone" class="tool-btn" title="Dessiner zone">
+                        <i class="fas fa-square"></i>
+                    </button>
+                    <select id="lineColor" class="color-select">
+                        <option value="#ff0000">Rouge (Attaque)</option>
+                        <option value="#0066ff">Bleu (Défense)</option>
+                        <option value="#00cc00">Vert (Passes)</option>
+                        <option value="#ffaa00">Orange (Mouvement)</option>
+                        <option value="#8800ff">Violet (Pressing)</option>
+                    </select>
+                </div>
+
+                <div class="tool-group">
+                    <button id="clearAll" class="tool-btn danger" title="Effacer tout">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button id="undo" class="tool-btn" title="Annuler">
+                        <i class="fas fa-undo"></i>
+                    </button>
+                    <button id="redo" class="tool-btn" title="Refaire">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+
+                <div class="tool-group">
+                    <select id="tacticSelect" class="tactic-select" title="Choisir une tactique">
+                        <option value="">Choisir une tactique</option>
+                        <option value="442">4-4-2 Classique</option>
+                        <option value="433">4-3-3 Attaque</option>
+                        <option value="352">3-5-2 Milieu</option>
+                        <option value="4231">4-2-3-1 Moderne</option>
+                        <option value="541">5-4-1 Défensive</option>
+                        <option value="343">3-4-3 Offensive</option>
+                        <option value="532">5-3-2 Solide</option>
+                        <option value="4141">4-1-4-1 Équilibrée</option>
+                        <option value="451">4-5-1 Contre-attaque</option>
+                        <option value="3421">3-4-2-1 Pressing</option>
+                    </select>
+                </div>
+
+                <div class="tool-group">
+                    <button id="saveScheme" class="tool-btn success" title="Sauvegarder">
+                        <i class="fas fa-save"></i>
+                    </button>
+                    <button id="exportPNG" class="tool-btn" title="Export PNG">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    <button id="loadScheme" class="tool-btn" title="Charger">
+                        <i class="fas fa-folder-open"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Zone principale avec terrain -->
+        <main class="field-container">
+            <div class="field-wrapper" id="fieldWrapper">
+                <canvas id="fieldCanvas" width="1000" height="650"></canvas>
+                <div class="players-container" id="playersContainer"></div>
+                <svg id="drawingLayer" class="drawing-layer"></svg>
+            </div>
+        </main>
+
+        <!-- Panel latéral pour les joueurs -->
+        <aside class="players-panel">
+            <h3>Joueurs</h3>
+            <div class="team-section">
+                <h4>Équipe A</h4>
+                <div class="players-list" id="teamA"></div>
+                <button id="addPlayerA" class="add-player-btn">
+                    <i class="fas fa-plus"></i> Ajouter joueur
+                </button>
+            </div>
+            <div class="team-section">
+                <h4>Équipe B</h4>
+                <div class="players-list" id="teamB"></div>
+                <button id="addPlayerB" class="add-player-btn">
+                    <i class="fas fa-plus"></i> Ajouter joueur
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modal pour édition joueur -->
+    <div id="playerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Éditer Joueur</h3>
+            <form id="playerForm">
+                <label>Nom: <input type="text" id="playerName" required></label>
+                <label>Numéro: <input type="number" id="playerNumber" min="1" max="99" required></label>
+                <label>Poste: 
+                    <select id="playerPosition">
+                        <option value="GK">Gardien</option>
+                        <option value="DEF">Défenseur</option>
+                        <option value="MID">Milieu</option>
+                        <option value="ATT">Attaquant</option>
+                    </select>
+                </label>
+                <label>Couleur: <input type="color" id="playerColor"></label>
+                <div class="modal-buttons">
+                    <button type="submit">Sauvegarder</button>
+                    <button type="button" id="deletePlayer" class="danger">Supprimer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal pour sauvegarder schéma -->
+    <div id="saveModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Sauvegarder Schéma</h3>
+            <form id="saveForm">
+                <label>Nom de la tactique: <input type="text" id="schemeName" required></label>
+                <label>Description: <textarea id="schemeDescription" rows="3"></textarea></label>
+                <div class="modal-buttons">
+                    <button type="submit">Sauvegarder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="tactique.js"></script>
+</body>
+</html>

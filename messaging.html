@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OhChat - Messagerie de groupe</title>
+    <link rel="stylesheet" href="messaging.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar - Liste des groupes -->
+        <aside class="sidebar">
+            <div class="user-profile">
+                <img src="image/user.png" alt="Profil" class="profile-image">
+                <span id="username">Utilisateur</span>
+            </div>
+            <div class="groups-list">
+                <div class="group-item active" data-group-id="1">
+                    <div class="group-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="group-info">
+                        <span class="group-name">Groupe Principal</span>
+                        <span class="last-message">Bonjour tout le monde !</span>
+                    </div>
+                </div>
+                <!-- Plus de groupes seront ajoutés dynamiquement -->
+            </div>
+            <button class="btn create-group" id="createGroupBtn">
+                <i class="fas fa-plus"></i> Nouveau groupe
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header du chat -->
+            <header class="chat-header">
+                <div class="chat-info">
+                    <h2 id="groupName">Groupe Principal</h2>
+                    <span id="typingStatus" class="typing-indicator"></span>
+                </div>
+                <div class="header-actions">
+                    <button class="action-btn"><i class="fas fa-video"></i></button>
+                    <button class="action-btn"><i class="fas fa-users"></i></button>
+                    <button class="action-btn"><i class="fas fa-cog"></i></button>
+                </div>
+            </header>
+
+            <!-- Zone des messages -->
+            <div class="messages-container">
+                <div class="messages-list" id="messagesList">
+                    <!-- Messages seront ajoutés dynamiquement -->
+                </div>
+            </div>
+
+            <!-- Zone de saisie -->
+            <div class="message-input">
+                <div class="input-wrapper">
+                    <button class="attachment-btn"><i class="fas fa-paperclip"></i></button>
+                    <input type="text" id="messageInput" placeholder="Message..." autocomplete="off">
+                    <button class="send-btn" id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="createGroupModal" class="modal">
+        <div class="modal-content">
+            <h3>Nouveau Groupe</h3>
+            <form id="createGroupForm">
+                <input type="text" placeholder="Nom du groupe" required>
+                <button type="submit" class="btn primary">Créer</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="messaging.js"></script>
+</body>
+</html>
