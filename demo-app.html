@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OhCoach - Aperçu Application Mobile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .phone-frame {
+            width: 320px;
+            height: 640px;
+            background: #0f172a;
+            border-radius: 40px;
+            padding: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #0f172a;
+            border-radius: 25px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .header {
+            background: #1e293b;
+            padding: 60px 20px 20px 20px;
+            color: #f8fafc;
+        }
+
+        .header-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .search-bar {
+            background: #1e293b;
+            margin: 15px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #94a3b8;
+        }
+
+        .conversation-item {
+            display: flex;
+            padding: 15px;
+            border-bottom: 1px solid #1e293b;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 25px;
+            background: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .conversation-info {
+            flex: 1;
+            color: #f8fafc;
+        }
+
+        .conversation-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .last-message {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .unread-badge {
+            background: #2563eb;
+            color: white;
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #1e293b;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid #334155;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: #94a3b8;
+            font-size: 10px;
+        }
+
+        .nav-item.active {
+            color: #2563eb;
+        }
+
+        .nav-icon {
+            font-size: 24px;
+        }
+
+        .team-card {
+            background: #1e293b;
+            margin: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .team-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 30px;
+            background: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .team-info {
+            flex: 1;
+            color: #f8fafc;
+        }
+
+        .team-name {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 3px;
+        }
+
+        .team-category {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .team-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .screen-selector {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .screen-selector button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            margin: 0 5px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .screen-selector button:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .screen-selector button.active {
+            background: #2563eb;
+        }
+
+        .title {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .title h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .title p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .profile-section {
+            padding: 30px 20px;
+            text-align: center;
+            color: #f8fafc;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50px;
+            background: #2563eb;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .profile-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .profile-email {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #1e293b;
+            border-bottom: 1px solid #0f172a;
+            color: #f8fafc;
+            gap: 15px;
+        }
+
+        .menu-icon {
+            font-size: 24px;
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">
+            <h1>⚽ OhCoach</h1>
+            <p>Aperçu de l'Application Mobile</p>
+        </div>
+
+        <div class="screen-selector">
+            <button class="active" onclick="showScreen(0)">Messages</button>
+            <button onclick="showScreen(1)">Équipes</button>
+            <button onclick="showScreen(2)">Profil</button>
+        </div>
+
+        <div id="screen-container" style="display: flex; gap: 30px; flex-wrap: wrap; justify-content: center;">
+            <!-- Écran Messages -->
+            <div class="phone-frame screen" id="screen-0">
+                <div class="phone-screen">
+                    <div class="header">
+                        <div class="header-title">Messages</div>
+                    </div>
+
+                    <div class="search-bar">
+                        🔍 Rechercher une conversation...
+                    </div>
+
+                    <div class="conversation-item">
+                        <div class="avatar">⚽</div>
+                        <div class="conversation-info">
+                            <div class="conversation-name">Équipe U17</div>
+                            <div class="last-message">Entraînement demain à 18h</div>
+                        </div>
+                        <div class="unread-badge">3</div>
+                    </div>
+
+                    <div class="conversation-item">
+                        <div class="avatar">👤</div>
+                        <div class="conversation-info">
+                            <div class="conversation-name">Coach Martin</div>
+                            <div class="last-message">La tactique est prête</div>
+                        </div>
+                    </div>
+
+                    <div class="conversation-item">
+                        <div class="avatar">👥</div>
+                        <div class="conversation-info">
+                            <div class="conversation-name">Parents U15</div>
+                            <div class="last-message">Merci pour les informations</div>
+                        </div>
+                        <div class="unread-badge">12</div>
+                    </div>
+
+                    <div class="conversation-item">
+                        <div class="avatar">👤</div>
+                        <div class="conversation-info">
+                            <div class="conversation-name">Thomas Dubois</div>
+                            <div class="last-message">Je serai absent samedi</div>
+                        </div>
+                    </div>
+
+                    <div class="bottom-nav">
+                        <div class="nav-item active">
+                            <div class="nav-icon">💬</div>
+                            <div>Messages</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon">👥</div>
+                            <div>Équipes</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon">📋</div>
+                            <div>Tactique</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon">👤</div>
+                            <div>Profil</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Écran Équipes -->
+            <div class="phone-frame screen" id="screen-1" style="display: none;">
+                <div class="phone-screen">
+                    <div class="header">
+                        <div class="header-title">Mes Équipes</div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-icon">⚽</div>
+                        <div class="team-info">
+                            <div class="team-name">Équipe U17</div>
+                            <div class="team-category">U17 Garçons</div>
+                            <div class="team-stats">
+                                <span>👥 18 joueurs</span>
+                                <span>📅 Sam 14h00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-icon" style="background: #16a34a;">⚽</div>
+                        <div class="team-info">
+                            <div class="team-name">Équipe U15</div>
+                            <div class="team-category">U15 Garçons</div>
+                            <div class="team-stats">
+                                <span>👥 16 joueurs</span>
+                                <span>📅 Dim 10h00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-icon" style="background: #dc2626;">⚽</div>
+                        <div class="team-info">
+                            <div class="team-name">Équipe U19</div>
+                            <div class="team-category">U19 Filles</div>
+                            <div class="team-stats">
+                                <span>👥 14 joueurs</span>
+                                <span>📅 Sam 16h00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-icon" style="background: #f59e0b;">⚽</div>
+                        <div class="team-info">
+                            <div class="team-name">Seniors A</div>
+                            <div class="team-category">Seniors Masculins</div>
+                            <div class="team-stats">
+                                <span>👥 22 joueurs</span>
+                                <span>📅 Dim 15h00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bottom-nav">
+                        <div class="nav-item">
+                            <div class="nav-icon">💬</div>
+                            <div>Messages</div>
+                        </div>
+                        <div class="nav-item active">
+                            <div class="nav-icon">👥</div>
+                            <div>Équipes</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon">📋</div>
+                            <div>Tactique</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon">👤</div>
+                            <div>Profil</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Écran Profil -->
+            <div class="phone-frame screen" id="screen-2" style="display: none;">
+                <div class="phone-screen">
+                    <div class="header">
+                        <div class="profile-section">
+                            <div class="profile-avatar">JD</div>
+                            <div class="profile-name">Jean Dupont</div>
+                            <div class="profile-email">jean.dupont@email.com</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-icon">🔔</div>
+                        <div>Notifications</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-icon">🌙</div>
+                        <div>Mode sombre</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-icon">🌐</div>
+                        <div>Langue</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-icon">ℹ️</div>
+                        <div>À propos de l'application</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-icon">❓</div>
+                        <div>Aide & Support</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-icon">🔒</div>
+                        <div>Politique de confidentialité</div>
+                    </div>
+
+                    <div class="bottom-nav">
+                        <div class="nav-item">
+                            <div class="nav-icon">💬</div>
+                            <div>Messages</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon">👥</div>
+                            <div>Équipes</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon">📋</div>
+                            <div>Tactique</div>
+                        </div>
+                        <div class="nav-item active">
+                            <div class="nav-icon">👤</div>
+                            <div>Profil</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showScreen(index) {
+            // Masquer tous les écrans
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => screen.style.display = 'none');
+
+            // Afficher l'écran sélectionné
+            document.getElementById('screen-' + index).style.display = 'block';
+
+            // Mettre à jour les boutons
+            const buttons = document.querySelectorAll('.screen-selector button');
+            buttons.forEach((button, i) => {
+                if (i === index) {
+                    button.classList.add('active');
+                } else {
+                    button.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
