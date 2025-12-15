@@ -1,0 +1,367 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.document-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* En-tête officiel */
+.official-header {
+    background: linear-gradient(135deg, #1a472a 0%, #2d5a3d 100%);
+    color: white;
+    padding: 30px;
+    border-bottom: 5px solid #ffd700;
+}
+
+.header-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.club-logo {
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+}
+
+.club-info h1 {
+    font-size: 2em;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.subtitle {
+    font-size: 0.9em;
+    opacity: 0.9;
+    font-style: italic;
+}
+
+.date-reference {
+    text-align: right;
+    font-size: 0.9em;
+}
+
+.date-reference p {
+    margin: 5px 0;
+}
+
+/* Corps du communiqué */
+.communique-body {
+    padding: 40px;
+}
+
+.title-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.badge-urgent {
+    display: inline-block;
+    background: #dc3545;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9em;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.main-title {
+    font-size: 2.5em;
+    color: #1a472a;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.underline {
+    width: 100px;
+    height: 4px;
+    background: #ffd700;
+    margin: 0 auto;
+}
+
+/* Sections de contenu */
+.content-section {
+    color: #333;
+}
+
+.content-section p {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.lead-text {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #dc3545;
+    text-align: center;
+    margin: 30px 0;
+}
+
+.important-text {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #1a472a;
+    border-left: 4px solid #ffd700;
+    padding-left: 15px;
+    margin: 25px 0;
+}
+
+h3 {
+    color: #1a472a;
+    font-size: 1.4em;
+    margin: 30px 0 15px 0;
+    border-bottom: 2px solid #ffd700;
+    padding-bottom: 10px;
+}
+
+/* Boîtes de mise en évidence */
+.highlight-box {
+    background: #fff3cd;
+    border-left: 5px solid #ffc107;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 5px;
+}
+
+.info-box {
+    background: #d1ecf1;
+    border-left: 5px solid #17a2b8;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 5px;
+}
+
+.case-box {
+    background: #f8f9fa;
+    border: 2px solid #6c757d;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 5px;
+}
+
+.question-box {
+    background: #e7f3ff;
+    border-left: 5px solid #0056b3;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 5px;
+    font-style: italic;
+}
+
+.stats-box {
+    background: #f8d7da;
+    border-left: 5px solid #dc3545;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 5px;
+}
+
+.alert-box {
+    background: #ff6b6b;
+    color: white;
+    padding: 25px;
+    margin: 30px 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+}
+
+.alert-box h3 {
+    color: white;
+    border-bottom: 2px solid white;
+    margin-top: 0;
+}
+
+.legal-box {
+    background: #2d3436;
+    color: white;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 5px;
+    border-left: 5px solid #ffd700;
+}
+
+.legal-box h3 {
+    color: #ffd700;
+    border-bottom: 2px solid #ffd700;
+}
+
+/* Listes */
+.official-list {
+    list-style: none;
+    margin: 20px 0;
+}
+
+.official-list li {
+    padding: 10px 0 10px 30px;
+    position: relative;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.official-list li:before {
+    content: "▪";
+    color: #ffd700;
+    font-size: 1.5em;
+    position: absolute;
+    left: 0;
+}
+
+/* Citations */
+blockquote {
+    background: #2d3436;
+    color: white;
+    padding: 15px 20px;
+    margin: 20px 0;
+    border-left: 5px solid #dc3545;
+    font-style: italic;
+    font-size: 1.1em;
+}
+
+/* Textes spéciaux */
+.highlight {
+    background: #ffd700;
+    padding: 2px 5px;
+    font-weight: bold;
+}
+
+.emphasis {
+    font-weight: bold;
+    color: #dc3545;
+    font-size: 1.1em;
+}
+
+.demand {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* Pied du communiqué */
+.communique-footer {
+    margin-top: 50px;
+    border-top: 3px solid #1a472a;
+    padding-top: 30px;
+}
+
+.responsibility-section {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 30px;
+}
+
+.final-message {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #1a472a;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.signature-section {
+    margin: 40px 0;
+}
+
+.signature-line {
+    width: 300px;
+    height: 2px;
+    background: #333;
+    margin: 0 auto 10px auto;
+}
+
+.signature-title {
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #1a472a;
+}
+
+.contact-section {
+    text-align: center;
+    margin-top: 30px;
+    padding: 15px;
+    background: #e9ecef;
+    border-radius: 5px;
+}
+
+/* Pied de page du document */
+.document-footer {
+    background: #1a472a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85em;
+}
+
+.document-footer p {
+    margin: 5px 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-banner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .logo-section {
+        flex-direction: column;
+        margin-bottom: 20px;
+    }
+
+    .date-reference {
+        text-align: center;
+    }
+
+    .communique-body {
+        padding: 20px;
+    }
+
+    .main-title {
+        font-size: 2em;
+    }
+}
+
+/* Impression */
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .document-container {
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .alert-box {
+        color: black;
+        background: #ffebee;
+    }
+
+    .legal-box {
+        color: black;
+        background: #f5f5f5;
+    }
+}
